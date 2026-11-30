@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Estudio Corte — Barbería moderna y minimalista. Corte clásico, perfilado de barba y servicio integral con atención personalizada." />
+  <meta name="theme-color" content="#09090B" />
+  <title>Estudio Corte — Barbería</title>
+
+  <!-- Google Fonts: Cormorant Garamond (editorial display) + Inter (clean UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#09090B',
+            charcoal: '#111114',
+            surface: '#16161A',
+            brass: {
+              DEFAULT: '#C8A97E',
+              light: '#DEC49E',
+              muted: 'rgba(200, 169, 126, 0.14)',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base dark styling & refined selection */
+    html {
+      background-color: #09090B;
+      color: #F4F4F5;
+    }
+
+    ::selection {
+      background-color: #C8A97E;
+      color: #09090B;
+    }
+
+    /* Subtle dark map filter so the embedded map matches the minimalist dark theme */
+    .map-dark-filter {
+      filter: grayscale(100%) invert(92%) contrast(90%) brightness(88%);
+      transition: filter 0.4s ease;
+    }
+
+    .map-dark-filter:hover {
+      filter: grayscale(65%) invert(90%) contrast(95%) brightness(92%);
+    }
+
+    /* Scroll reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    /* Subtle pulse for floating WhatsApp button */
+    @keyframes softPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.35);
+      }
+      50% {
+        box-shadow: 0 0 0 12px rgba(37, 211, 102, 0);
+      }
+    }
+
+    .wa-pulse {
+      animation: softPulse 2.8s infinite;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-zinc-100 font-sans antialiased overflow-x-hidden">
+
+  <!-- =========================================================
+       1. BARRA DE NAVEGACIÓN FIJA
+  ========================================================== -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 border-b border-transparent">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      <!-- Logo en texto -->
+      <a href="#inicio" class="group flex items-center gap-2.5 focus:outline-none">
+        <span class="w-1.5 h-1.5 rounded-full bg-brass transition-transform duration-300 group-hover:scale-125"></span>
+        <span class="text-sm sm:text-base font-medium tracking-[0.26em] uppercase text-zinc-100">
+          Estudio <span class="text-brass font-normal">Corte</span>
+        </span>
+      </a>
+
+      <!-- Enlaces de navegación (Desktop) -->
+      <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-9 text-xs uppercase tracking-[0.18em] text-zinc-400">
+        <a href="#servicios" class="hover:text-zinc-100 transition-colors">Servicios</a>
+        <a href="#ubicacion" class="hover:text-zinc-100 transition-colors">Ubicación y Horarios</a>
+      </nav>
+
+      <!-- CTA + Botón Menú Móvil -->
+      <div class="flex items-center gap-3">
+        <a
+          href="https://wa.me/5493420000000?text=Hola,%20quiero%20sacar%20un%20turno"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 text-xs uppercase tracking-[0.16em] font-medium bg-brass text-obsidian hover:bg-brass-light transition-colors rounded-sm"
+        >
+          <span>Reservar turno</span>
+          <svg class="w-3.5 h-3.5 hidden sm:inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17L17 7M17 7H7M17 7V17" />
+          </svg>
+        </a>
+
+        <!-- Botón Hamburguesa (Mobile) -->
+        <button
+          id="menu-toggle"
+          type="button"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-sm border border-white/10 text-zinc-300 hover:text-white hover:border-white/25 transition-colors"
+        >
+          <svg id="icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <line x1="4" y1="8" x2="20" y2="8" />
+            <line x1="4" y1="16" x2="20" y2="16" />
+          </svg>
+          <svg id="icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú desplegable móvil -->
+    <div id="mobile-menu" class="md:hidden hidden bg-obsidian/95 backdrop-blur-xl border-b border-white/10">
+      <nav aria-label="Navegación móvil" class="max-w-6xl mx-auto px-5 py-6 flex flex-col gap-5">
+        <a href="#inicio" class="mobile-link text-xs uppercase tracking-[0.2em] text-zinc-300 hover:text-brass transition-colors">Inicio</a>
+        <a href="#servicios" class="mobile-link text-xs uppercase tracking-[0.2em] text-zinc-300 hover:text-brass transition-colors">Servicios</a>
+        <a href="#ubicacion" class="mobile-link text-xs uppercase tracking-[0.2em] text-zinc-300 hover:text-brass transition-colors">Ubicación y Horarios</a>
+        <div class="pt-3 border-t border-white/10">
+          <a
+            href="https://wa.me/5493420000000?text=Hola,%20quiero%20sacar%20un%20turno"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-xs uppercase tracking-[0.18em] font-medium bg-brass text-obsidian hover:bg-brass-light transition-colors rounded-sm"
+          >
+            Reservar turno por WhatsApp
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         2. SECCIÓN HERO
+    ========================================================== -->
+    <section id="inicio" class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+      <!-- Imagen de fondo Unsplash -->
+      <div class="absolute inset-0 z-0">
+        <img
+          src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1800&q=80"
+          alt="Interior oscuro y minimalista de barbería Estudio Corte"
+          class="w-full h-full object-cover object-center scale-105 opacity-45"
+        />
+        <!-- Gradientes oscuros para contraste impecable -->
+        <div class="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/85 to-obsidian/45"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-obsidian/60"></div>
+      </div>
+
+      <!-- Contenido Hero -->
+      <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-28 w-full">
+        <div class="max-w-2xl">
+          <p class="inline-flex items-center gap-3 text-[11px] uppercase tracking-[0.28em] text-brass mb-6">
+            <span class="w-8 h-px bg-brass/70"></span>
+            Barbería contemporánea
+          </p>
+
+          <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl font-normal leading-[1.04] tracking-tight text-zinc-50">
+            Precisión en cada línea.<br />
+            <span class="italic text-brass font-normal">Estilo sin ruido.</span>
+          </h1>
+
+          <p class="mt-6 text-base sm:text-lg text-zinc-400 font-light leading-relaxed max-w-xl">
+            Un espacio reservado para el cuidado masculino. Técnicas clásicas y contemporáneas adaptadas a tu fisonomía, sin apuros y con atención uno a uno.
+          </p>
+
+          <!-- Botones de acción -->
+          <div class="mt-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+            <a
+              href="https://wa.me/5493420000000?text=Hola,%20quiero%20sacar%20un%20turno"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-3 px-7 py-4 bg-brass text-obsidian text-xs uppercase tracking-[0.18em] font-semibold hover:bg-brass-light transition-all duration-300 rounded-sm shadow-lg shadow-black/40"
+            >
+              <!-- Ícono WhatsApp -->
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.49 0 .15 5.34.15 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.85 11.85 0 0 0 5.72 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.44-8.42ZM12.06 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.91-9.89 2.65 0 5.13 1.03 7 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.46-4.44 9.9-9.89 9.9Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+              </svg>
+              <span>Sacar turno por WhatsApp</span>
+            </a>
+
+            <a
+              href="#servicios"
+              class="inline-flex items-center justify-center gap-2 px-7 py-4 border border-white/15 text-zinc-200 text-xs uppercase tracking-[0.18em] hover:border-brass/60 hover:text-brass transition-colors rounded-sm"
+            >
+              <span>Ver servicios</span>
+            </a>
+          </div>
+
+          <!-- Detalles minimalistas -->
+          <div class="mt-14 pt-8 border-t border-white/10 grid grid-cols-3 gap-4 sm:gap-8 max-w-lg">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.18em] text-zinc-500">Atención</p>
+              <p class="mt-1 text-sm text-zinc-200 font-light">Con turno previo</p>
+            </div>
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.18em] text-zinc-500">Enfoque</p>
+              <p class="mt-1 text-sm text-zinc-200 font-light">Asesoría personal</p>
+            </div>
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.18em] text-zinc-500">Ambiente</p>
+              <p class="mt-1 text-sm text-zinc-200 font-light">Estudio privado</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Indicador sutil de scroll -->
+      <a
+        href="#servicios"
+        aria-label="Desplazar a servicios"
+        class="hidden sm:flex absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex-col items-center gap-2 text-zinc-500 hover:text-brass transition-colors"
+      >
+        <span class="text-[10px] uppercase tracking-[0.24em]">Explorar</span>
+        <span class="w-px h-8 bg-gradient-to-b from-brass/70 to-transparent"></span>
+      </a>
+    </section>
+
+    <!-- =========================================================
+         3. SECCIÓN DE SERVICIOS (3 TARJETAS SIN PRECIOS)
+    ========================================================== -->
+    <section id="servicios" class="py-24 sm:py-32 border-t border-white/5 bg-obsidian">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <!-- Encabezado de sección -->
+        <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 sm:mb-16">
+          <div>
+            <p class="inline-flex items-center gap-3 text-[11px] uppercase tracking-[0.26em] text-brass mb-3">
+              <span class="w-6 h-px bg-brass/70"></span>
+              Servicios
+            </p>
+            <h2 class="font-serif text-4xl sm:text-5xl font-normal text-zinc-50 tracking-tight">
+              Oficio y detalle
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base text-zinc-400 font-light max-w-md leading-relaxed">
+            Cada sesión incluye diagnóstico breve, terminaciones a navaja y productos seleccionados. Consultanos directamente por disponibilidad y detalles.
+          </p>
+        </div>
+
+        <!-- Grid de 3 tarjetas -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <!-- Tarjeta 1: Corte clásico -->
+          <article class="reveal group flex flex-col bg-charcoal border border-white/[0.08] hover:border-brass/40 transition-all duration-300 rounded-sm overflow-hidden">
+            <div class="relative aspect-[4/3] overflow-hidden bg-zinc-900">
+              <img
+                src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=900&q=80"
+                alt="Servicio de corte clásico en Estudio Corte"
+                loading="lazy"
+                class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105 opacity-90 group-hover:opacity-100"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/20 to-transparent"></div>
+              <span class="absolute top-4 left-4 text-[11px] font-mono tracking-[0.2em] text-brass bg-obsidian/80 backdrop-blur-sm px-2.5 py-1 border border-white/10">
+                01
+              </span>
+            </div>
+
+            <div class="flex flex-col flex-1 p-6 sm:p-7">
+              <h3 class="font-serif text-2xl sm:text-3xl text-zinc-50 font-normal">
+                Corte clásico
+              </h3>
+              <p class="mt-3 text-sm text-zinc-400 font-light leading-relaxed flex-1">
+                Corte a tijera y máquina adaptado a tu tipo de cabello y estilo personal. Incluye lavado, terminaciones limpias en nuca y patillas, y peinado final.
+              </p>
+
+              <div class="mt-7 pt-5 border-t border-white/[0.07]">
+                <a
+                  href="https://wa.me/5493420000000?text=Hola,%20quiero%20consultar%20por%20el%20servicio%20de%20Corte%20cl%C3%A1sico"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="w-full inline-flex items-center justify-between px-4 py-3 text-xs uppercase tracking-[0.18em] text-zinc-200 bg-white/[0.03] hover:bg-brass hover:text-obsidian border border-white/10 hover:border-brass transition-all duration-300 rounded-sm font-medium"
+                >
+                  <span>Consultar</span>
+                  <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M13 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Tarjeta 2: Barba -->
+          <article class="reveal group flex flex-col bg-charcoal border border-white/[0.08] hover:border-brass/40 transition-all duration-300 rounded-sm overflow-hidden" style="transition-delay: 80ms;">
+            <div class="relative aspect-[4/3] overflow-hidden bg-zinc-900">
+              <img
+                src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=900&q=80"
+                alt="Servicio de perfilado y cuidado de barba"
+                loading="lazy"
+                class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105 opacity-90 group-hover:opacity-100"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/20 to-transparent"></div>
+              <span class="absolute top-4 left-4 text-[11px] font-mono tracking-[0.2em] text-brass bg-obsidian/80 backdrop-blur-sm px-2.5 py-1 border border-white/10">
+                02
+              </span>
+            </div>
+
+            <div class="flex flex-col flex-1 p-6 sm:p-7">
+              <h3 class="font-serif text-2xl sm:text-3xl text-zinc-50 font-normal">
+                Barba
+              </h3>
+              <p class="mt-3 text-sm text-zinc-400 font-light leading-relaxed flex-1">
+                Diseño, rebaje y perfilado a navaja con ritual de toalla caliente. Aplicamos aceites esenciales y bálsamo hidratante para una piel calma y contornos definidos.
+              </p>
+
+              <div class="mt-7 pt-5 border-t border-white/[0.07]">
+                <a
+                  href="https://wa.me/5493420000000?text=Hola,%20quiero%20consultar%20por%20el%20servicio%20de%20Barba"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="w-full inline-flex items-center justify-between px-4 py-3 text-xs uppercase tracking-[0.18em] text-zinc-200 bg-white/[0.03] hover:bg-brass hover:text-obsidian border border-white/10 hover:border-brass transition-all duration-300 rounded-sm font-medium"
+                >
+                  <span>Consultar</span>
+                  <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M13 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Tarjeta 3: Corte + Barba -->
+          <article class="reveal group flex flex-col bg-charcoal border border-brass/30 hover:border-brass/70 transition-all duration-300 rounded-sm overflow-hidden relative" style="transition-delay: 160ms;">
+            <div class="relative aspect-[4/3] overflow-hidden bg-zinc-900">
+              <img
+                src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=80"
+                alt="Servicio completo de corte y barba en Estudio Corte"
+                loading="lazy"
+                class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105 opacity-90 group-hover:opacity-100"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/20 to-transparent"></div>
+              <span class="absolute top-4 left-4 text-[11px] font-mono tracking-[0.2em] text-brass bg-obsidian/80 backdrop-blur-sm px-2.5 py-1 border border-brass/30">
+                03
+              </span>
+              <span class="absolute top-4 right-4 text-[10px] uppercase tracking-[0.2em] text-obsidian bg-brass px-2.5 py-1 font-semibold">
+                Completo
+              </span>
+            </div>
+
+            <div class="flex flex-col flex-1 p-6 sm:p-7">
+              <h3 class="font-serif text-2xl sm:text-3xl text-zinc-50 font-normal">
+                Corte + Barba
+              </h3>
+              <p class="mt-3 text-sm text-zinc-400 font-light leading-relaxed flex-1">
+                La experiencia integral de Estudio Corte. Combinamos corte de precisión, diseño y perfilado de barba con toalla caliente, lavado y acabado completo.
+              </p>
+
+              <div class="mt-7 pt-5 border-t border-white/[0.07]">
+                <a
+                  href="https://wa.me/5493420000000?text=Hola,%20quiero%20consultar%20por%20el%20servicio%20de%20Corte%20%2B%20Barba"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="w-full inline-flex items-center justify-between px-4 py-3 text-xs uppercase tracking-[0.18em] text-obsidian bg-brass hover:bg-brass-light border border-brass transition-all duration-300 rounded-sm font-semibold"
+                >
+                  <span>Consultar</span>
+                  <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M13 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. SECCIÓN DE UBICACIÓN Y HORARIOS
+    ========================================================== -->
+    <section id="ubicacion" class="py-24 sm:py-32 border-t border-white/5 bg-charcoal/50">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <!-- Encabezado -->
+        <div class="reveal mb-14">
+          <p class="inline-flex items-center gap-3 text-[11px] uppercase tracking-[0.26em] text-brass mb-3">
+            <span class="w-6 h-px bg-brass/70"></span>
+            Dónde encontrarnos
+          </p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-normal text-zinc-50 tracking-tight">
+            Ubicación y Horarios
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <!-- Tarjeta de información y horarios -->
+          <div class="reveal lg:col-span-5 bg-charcoal border border-white/[0.08] rounded-sm p-7 sm:p-9 flex flex-col justify-between gap-8">
+            <div class="space-y-8">
+              <!-- Estado en tiempo real (JS) -->
+              <div class="flex items-center justify-between gap-4 pb-6 border-b border-white/[0.07]">
+                <span class="text-xs uppercase tracking-[0.2em] text-zinc-400">Estado actual</span>
+                <span id="open-status" class="inline-flex items-center gap-2 text-xs font-medium px-3 py-1 rounded-full bg-white/5 text-zinc-300">
+                  <span class="w-1.5 h-1.5 rounded-full bg-zinc-400"></span>
+                  Consultando horario…
+                </span>
+              </div>
+
+              <!-- Dirección -->
+              <div>
+                <h3 class="text-[11px] uppercase tracking-[0.22em] text-brass mb-2">Dirección</h3>
+                <p class="text-lg text-zinc-100 font-light">Bv. Gálvez 1840</p>
+                <p class="text-sm text-zinc-400 font-light mt-0.5">Santa Fe Capital, Argentina</p>
+                <a
+                  href="https://maps.google.com/?q=Bv.+G%C3%A1lvez+1840,+Santa+Fe,+Argentina"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 mt-3 text-xs uppercase tracking-[0.16em] text-zinc-300 hover:text-brass transition-colors"
+                >
+                  <span>Abrir en Google Maps</span>
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17L17 7M17 7H7M17 7V17" />
+                  </svg>
+                </a>
+              </div>
+
+              <!-- Horarios -->
+              <div>
+                <h3 class="text-[11px] uppercase tracking-[0.22em] text-brass mb-3">Horarios de atención</h3>
+                <ul class="space-y-2.5 text-sm font-light" id="schedule-list">
+                  <li data-days="2,3,4,5" class="flex items-center justify-between py-1.5 border-b border-white/[0.05] text-zinc-300">
+                    <span>Martes a Viernes</span>
+                    <span class="font-mono text-xs text-zinc-200">10:00 — 20:00</span>
+                  </li>
+                  <li data-days="6" class="flex items-center justify-between py-1.5 border-b border-white/[0.05] text-zinc-300">
+                    <span>Sábados</span>
+                    <span class="font-mono text-xs text-zinc-200">09:30 — 19:00</span>
+                  </li>
+                  <li data-days="0,1" class="flex items-center justify-between py-1.5 text-zinc-500">
+                    <span>Domingos y Lunes</span>
+                    <span class="font-mono text-xs uppercase tracking-wider">Cerrado</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Contacto directo -->
+            <div class="pt-6 border-t border-white/[0.07]">
+              <p class="text-xs text-zinc-400 font-light mb-4">
+                Trabajamos preferentemente con turno previo para garantizar puntualidad y dedicación.
+              </p>
+              <a
+                href="https://wa.me/5493420000000?text=Hola,%20quiero%20sacar%20un%20turno"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-white/[0.04] hover:bg-brass text-zinc-100 hover:text-obsidian border border-white/10 hover:border-brass text-xs uppercase tracking-[0.18em] font-medium transition-all duration-300 rounded-sm"
+              >
+                <span>Coordinar turno</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Mapa embebido estilo oscuro -->
+          <div class="reveal lg:col-span-7 relative min-h-[340px] sm:min-h-[420px] rounded-sm overflow-hidden border border-white/[0.08] bg-charcoal" style="transition-delay: 100ms;">
+            <iframe
+              title="Ubicación de Estudio Corte en el mapa"
+              src="https://www.google.com/maps?q=Bv.+G%C3%A1lvez+1840,+Santa+Fe,+Argentina&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              class="w-full h-full min-h-[340px] sm:min-h-[420px] border-0 map-dark-filter"
+              allowfullscreen
+            ></iframe>
+            <!-- Etiqueta flotante minimalista sobre el mapa -->
+            <div class="pointer-events-none absolute bottom-4 left-4 bg-obsidian/90 backdrop-blur-md border border-white/10 px-4 py-2.5 rounded-sm">
+              <p class="text-[10px] uppercase tracking-[0.22em] text-brass">Estudio Corte</p>
+              <p class="text-xs text-zinc-200 mt-0.5">Bv. Gálvez 1840 · Santa Fe</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER MINIMALISTA
+  ========================================================== -->
+  <footer class="border-t border-white/[0.06] bg-obsidian">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+      <div class="flex items-center gap-2.5">
+        <span class="w-1.5 h-1.5 rounded-full bg-brass"></span>
+        <span class="uppercase tracking-[0.24em] text-zinc-300">Estudio Corte</span>
+      </div>
+
+      <div class="flex items-center gap-6 uppercase tracking-[0.16em] text-[11px]">
+        <a href="#inicio" class="hover:text-zinc-200 transition-colors">Inicio</a>
+        <a href="#servicios" class="hover:text-zinc-200 transition-colors">Servicios</a>
+        <a href="#ubicacion" class="hover:text-zinc-200 transition-colors">Horarios</a>
+      </div>
+
+      <p class="text-[11px] text-zinc-500">
+        &copy; <span id="current-year"></span> Estudio Corte. Todos los derechos reservados.
+      </p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       5. BOTÓN FLOTANTE DE WHATSAPP (ABAJO A LA DERECHA)
+  ========================================================== -->
+  <a
+    href="https://wa.me/5493420000000?text=Hola,%20quiero%20sacar%20un%20turno"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Reservar turno por WhatsApp"
+    class="wa-pulse group fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-50 flex items-center bg-[#1E9E4F] hover:bg-[#22B55B] text-white p-3.5 sm:p-4 rounded-full shadow-2xl shadow-black/60 border border-white/15 transition-all duration-300 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-brass focus:ring-offset-2 focus:ring-offset-obsidian"
+  >
+    <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.49 0 .15 5.34.15 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.85 11.85 0 0 0 5.72 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.44-8.42ZM12.06 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.91-9.89 2.65 0 5.13 1.03 7 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.46-4.44 9.9-9.89 9.9Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+    </svg>
+    <span class="hidden sm:inline-block max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-[140px] group-hover:ml-2.5 group-hover:pr-1 transition-all duration-300 text-xs font-medium tracking-wide">
+      WhatsApp
+    </span>
+  </a>
+
+  <!-- =========================================================
+       JAVASCRIPT PURO
+  ========================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // 1. Año actual en el footer
+      const yearEl = document.getElementById('current-year');
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      // 2. Barra de navegación con fondo translúcido al hacer scroll
+      const navbar = document.getElementById('navbar');
+      const updateNavbar = () => {
+        if (!navbar) return;
+        if (window.scrollY > 24) {
+          navbar.classList.add('bg-obsidian/85', 'backdrop-blur-md', 'border-white/[0.08]', 'shadow-lg', 'shadow-black/30');
+          navbar.classList.remove('border-transparent');
+        } else {
+          navbar.classList.remove('bg-obsidian/85', 'backdrop-blur-md', 'border-white/[0.08]', 'shadow-lg', 'shadow-black/30');
+          navbar.classList.add('border-transparent');
+        }
+      };
+      updateNavbar();
+      window.addEventListener('scroll', updateNavbar, { passive: true });
+
+      // 3. Menú móvil accesible
+      const menuToggle = document.getElementById('menu-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('icon-open');
+      const iconClose = document.getElementById('icon-close');
+      const mobileLinks = document.querySelectorAll('.mobile-link');
+
+      const setMenuState = (isOpen) => {
+        if (!menuToggle || !mobileMenu) return;
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+        menuToggle.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
+        mobileMenu.classList.toggle('hidden', !isOpen);
+        iconOpen.classList.toggle('hidden', isOpen);
+        iconClose.classList.toggle('hidden', !isOpen);
+      };
+
+      if (menuToggle) {
+        menuToggle.addEventListener('click', () => {
+          const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
+          setMenuState(!expanded);
+        });
+      }
+
+      mobileLinks.forEach((link) => {
+        link.addEventListener('click', () => setMenuState(false));
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') setMenuState(false);
+      });
+
+      // 4. Animaciones de aparición suaves con IntersectionObserver
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // 5. Estado dinámico "Abierto ahora / Cerrado" y resaltado del día actual
+      const statusEl = document.getElementById('open-status');
+      const scheduleItems = document.querySelectorAll('#schedule-list li[data-days]');
+
+      const now = new Date();
+      const day = now.getDay(); // 0 = Domingo, 1 = Lunes, ..., 6 = Sábado
+      const minutesNow = now.getHours() * 60 + now.getMinutes();
+
+      let isOpen = false;
+      if (day >= 2 && day <= 5) {
+        // Martes a Viernes: 10:00 (600) - 20:00 (1200)
+        isOpen = minutesNow >= 600 && minutesNow < 1200;
+      } else if (day === 6) {
+        // Sábados: 09:30 (570) - 19:00 (1140)
+        isOpen = minutesNow >= 570 && minutesNow < 1140;
+      }
+
+      if (statusEl) {
+        if (isOpen) {
+          statusEl.className = 'inline-flex items-center gap-2 text-xs font-medium px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20';
+          statusEl.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Abierto ahora';
+        } else {
+          statusEl.className = 'inline-flex items-center gap-2 text-xs font-medium px-3 py-1 rounded-full bg-white/[0.04] text-zinc-400 border border-white/10';
+          statusEl.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-zinc-500"></span>Cerrado ahora';
+        }
+      }
+
+      scheduleItems.forEach((item) => {
+        const days = item.dataset.days.split(',').map(Number);
+        if (days.includes(day)) {
+          item.classList.add('text-brass');
+          item.classList.remove('text-zinc-300', 'text-zinc-500');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
